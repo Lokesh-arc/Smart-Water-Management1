@@ -1,0 +1,159 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Smart Water Management Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement water consumption tracking with logging and monitoring UI",
+      "acceptanceCriteria": [
+        "Users can record water consumption entries",
+        "Frontend displays consumption trends and history"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/WaterUsageLogger.tsx",
+          "operation": "create",
+          "description": "Create water usage logging form component allowing users to input volume, select usage type (drinking, irrigation, household), and submit entries. Uses backend logUsage method to persist records. Includes form validation and success feedback."
+        },
+        {
+          "path": "frontend/src/components/UsageHistoryTable.tsx",
+          "operation": "create",
+          "description": "Create table component displaying historical water usage records fetched via backend getUsageHistory method. Shows timestamp, volume, and usage type columns with sortable headers and date filtering."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build dashboard with consumption statistics and visual charts for daily, weekly, and monthly summaries",
+      "acceptanceCriteria": [
+        "Dashboard displays consumption data in multiple time ranges",
+        "Visual charts render consumption trends",
+        "Statistics update when new data is logged"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create main dashboard page component that fetches usage history from backend and displays WaterUsageLogger, UsageHistoryTable, UsageStatisticsCards, and ConsumptionChart components. Includes time range selector (daily/weekly/monthly) and auto-refresh capability. Integrates hero background image from frontend/public/assets/generated/hero-bg.dim_1920x400.png as page header background."
+        },
+        {
+          "path": "frontend/src/components/UsageStatisticsCards.tsx",
+          "operation": "create",
+          "description": "Create statistics card grid component showing calculated summaries (total volume, average daily usage, usage breakdown by type) for selected time range. Processes usage history data and displays metrics in shadcn/ui Card components with icons and formatted numbers."
+        },
+        {
+          "path": "frontend/src/components/ConsumptionChart.tsx",
+          "operation": "create",
+          "description": "Create line/bar chart component visualizing water consumption trends over time. Uses recharts library to render historical data grouped by day/week/month based on selected time range. Shows volume on Y-axis and time periods on X-axis with color-coded usage types."
+        },
+        {
+          "path": "frontend/package.json",
+          "operation": "modify",
+          "description": "Add recharts charting library dependency for consumption visualizations."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement water usage alerts UI displaying notifications when consumption exceeds thresholds",
+      "acceptanceCriteria": [
+        "Users can set consumption threshold limits",
+        "Frontend displays alerts when thresholds are exceeded"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ThresholdSettings.tsx",
+          "operation": "create",
+          "description": "Create threshold configuration component allowing users to set daily water usage limits. Includes numeric input with unit label (liters) and save button. Stores threshold values in local state and displays current settings."
+        },
+        {
+          "path": "frontend/src/components/WaterAlerts.tsx",
+          "operation": "create",
+          "description": "Create alerts display component that fetches alert messages from backend getWaterAlerts method and renders them as shadcn/ui Alert components with warning/danger styling. Shows when current usage exceeds configured thresholds with actionable messages."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Integrate WaterAlerts and ThresholdSettings components into Dashboard layout. Position alerts prominently at top of dashboard and threshold settings in a dedicated settings section. Wire alert checks to refresh when new usage is logged."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create water conservation tips feature displaying personalized recommendations based on usage patterns",
+      "acceptanceCriteria": [
+        "System generates relevant conservation recommendations",
+        "Frontend displays personalized tips to users"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ConservationTips.tsx",
+          "operation": "create",
+          "description": "Create conservation tips panel component that fetches recommendations from backend getConservationTips method and displays them as formatted list or carousel. Uses shadcn/ui Card components with icon decorations and tip categories. Updates tips based on current usage patterns."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Add ConservationTips component to Dashboard layout in a dedicated tips section below statistics cards. Position for visibility without cluttering main metrics."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build user profile management UI for household information and water usage goals",
+      "acceptanceCriteria": [
+        "Users can create and update profile information",
+        "Usage recommendations adjust based on profile settings"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/UserProfileForm.tsx",
+          "operation": "create",
+          "description": "Create profile management form component with inputs for name, household size (number), and daily water goal (liters). Fetches current profile via backend getUserProfile method on mount and allows updates via backend setUserProfile method. Includes validation and save confirmation feedback."
+        },
+        {
+          "path": "frontend/src/pages/Profile.tsx",
+          "operation": "create",
+          "description": "Create profile management page displaying UserProfileForm component with explanatory text about how profile settings affect recommendations and goals. Uses card-based layout consistent with dashboard design."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /profile page in React Router configuration. Include navigation link to profile page in main navigation/header so users can access profile management from dashboard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Design cohesive visual theme with nature-inspired water/environmental colors, clean typography, and card-based layouts",
+      "acceptanceCriteria": [
+        "Consistent color palette applied across all components",
+        "Typography hierarchy supports readability of data",
+        "Layout design supports dashboard and data-heavy interfaces"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define custom CSS variables for nature-inspired water theme colors including blue-green gradients for primary actions, soft blues for backgrounds, and green accents for success states. Set up typography scale with clear hierarchy for headings, body text, and data labels. Apply base styles for consistent spacing and readability."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom color palette matching water/environmental theme (blues, greens, teals). Configure typography plugin settings for optimal data readability. Add custom spacing scales suitable for card-based dashboard layouts."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout wrapper component providing consistent page structure with header containing logo (frontend/public/assets/generated/logo.dim_256x256.png), navigation menu, and main content area. Uses card-based design pattern with shadcn/ui components and applies theme colors throughout."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component to ensure consistent theme and structure across Dashboard and Profile pages."
+        }
+      ]
+    }
+  ]
+}

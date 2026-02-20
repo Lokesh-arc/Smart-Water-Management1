@@ -1,0 +1,136 @@
+{
+  "kind": "build_request",
+  "title": "Create Smart Water Management application from GitHub repository",
+  "projectName": "Smart Water Manager",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement water consumption tracking system that allows users to log and monitor their water usage over time",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "create a application using the codes given by github link :https://github.com/Lokesh-arc/Smart-Water-Management.git"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can record water consumption entries",
+        "Historical consumption data is stored in the backend",
+        "Frontend displays consumption trends and history"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create backend data model for storing water usage records including timestamp, volume, and usage type (e.g., drinking, irrigation, household)",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores water usage records with all required fields",
+        "Data persists across canister upgrades",
+        "Query methods return usage records by date range"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build dashboard interface showing water consumption statistics including daily, weekly, and monthly summaries with visual charts",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard displays consumption data in multiple time ranges",
+        "Visual charts render consumption trends",
+        "Statistics update when new data is logged"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement water usage alerts system that notifies users when consumption exceeds defined thresholds",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can set consumption threshold limits",
+        "Backend tracks usage against thresholds",
+        "Frontend displays alerts when thresholds are exceeded"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create water conservation tips and recommendations feature that provides actionable advice based on usage patterns",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend analyzes usage patterns",
+        "System generates relevant conservation recommendations",
+        "Frontend displays personalized tips to users"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build user profile management allowing users to set household information, number of occupants, and water usage goals",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can create and update profile information",
+        "Profile data persists in backend",
+        "Usage recommendations adjust based on profile settings"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Design a cohesive visual theme with nature-inspired colors (greens and blues for water/environmental theme), clean typography, and card-based layouts that emphasize data visualization and environmental awareness",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Consistent color palette applied across all components",
+        "Typography hierarchy supports readability of data",
+        "Layout design supports dashboard and data-heavy interfaces"
+      ]
+    }
+  ],
+  "constraints": [
+    "Implement using single-actor Motoko backend architecture",
+    "Use React with TypeScript for frontend",
+    "Follow Internet Computer platform capabilities and limitations",
+    "Reference GitHub repository: https://github.com/Lokesh-arc/Smart-Water-Management.git for feature inspiration"
+  ],
+  "nonGoals": [
+    "Integration with external databases or cloud providers",
+    "Real-time WebSocket connections for live updates",
+    "Mobile native applications",
+    "Third-party authentication beyond Internet Identity",
+    "Direct hardware sensor integration"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Water droplet logo icon with clean minimalist style in blue-green gradient (logo.dim_256x256.png)",
+      "Dashboard hero background with abstract water ripple pattern in soft blue tones (hero-bg.dim_1920x400.png)"
+    ],
+    "edits": []
+  }
+}

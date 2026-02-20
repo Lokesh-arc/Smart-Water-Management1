@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with routes for Dashboard and Profile pages, wrapped in a Layout component.",
+  "frontend/src/components/Layout.tsx": "Application layout wrapper providing consistent header with logo, navigation, authentication controls, and footer with attribution.",
+  "frontend/src/pages/Dashboard.tsx": "Main dashboard page displaying water usage statistics, charts, history table, usage logger, alerts, and conservation tips with time range filtering.",
+  "frontend/src/pages/Profile.tsx": "Profile management page allowing users to view and update their household information and daily water consumption goals.",
+  "frontend/src/components/WaterUsageLogger.tsx": "Form component for logging water consumption entries with volume input and usage type selection.",
+  "frontend/src/components/UsageHistoryTable.tsx": "Table component displaying recent water usage records with timestamp, volume, and type columns.",
+  "frontend/src/components/UsageStatisticsCards.tsx": "Statistics card grid showing total volume, daily average, and primary usage type for selected time range.",
+  "frontend/src/components/ConsumptionChart.tsx": "Bar chart component visualizing water consumption trends over time grouped by usage type using Recharts.",
+  "frontend/src/components/WaterAlerts.tsx": "Alert component displaying water usage notifications when consumption exceeds configured thresholds.",
+  "frontend/src/components/ConservationTips.tsx": "Card component displaying personalized water conservation recommendations from the backend.",
+  "frontend/src/components/UserProfileForm.tsx": "Form component for creating and updating user profile including name, household size, and daily water goal.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including usage logging, profile management, alerts, and tips.",
+  "frontend/src/index.css": "Global styles with OKLCH-based water-inspired color system featuring ocean blues, teals, and aqua tones for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending theme with water-themed colors, Inter font family, and custom utilities.",
+  "frontend/src/config.ts": "Configuration utility for creating backend actor with proper canister ID and host settings.",
+  "frontend/index.html": "HTML entry point with Inter font from Google Fonts and meta tags for the application.",
+  "frontend/src/main.tsx": "Application entry point setting up React Query, Internet Identity, theme provider, and toast notifications."
+}

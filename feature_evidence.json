@@ -1,0 +1,123 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-water-consumption-tracking-system-that-allows-users-to-log-and-monitor-their-water-usage-over-time",
+      "featureTitle": "Implement water consumption tracking system that allows users to log and monitor their water usage over time",
+      "files": [
+        "frontend/src/components/UsageHistoryTable.tsx",
+        "frontend/src/components/WaterUsageLogger.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-dashboard-interface-showing-water-consumption-statistics-including-daily-weekly-and-monthly-summaries-with-visual-charts",
+      "featureTitle": "Build dashboard interface showing water consumption statistics including daily, weekly, and monthly summaries with visual charts",
+      "files": [
+        "frontend/src/components/ConsumptionChart.tsx",
+        "frontend/src/components/UsageStatisticsCards.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-water-usage-alerts-system-that-notifies-users-when-consumption-exceeds-defined-thresholds",
+      "featureTitle": "Implement water usage alerts system that notifies users when consumption exceeds defined thresholds",
+      "files": [
+        "frontend/src/components/WaterAlerts.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-water-conservation-tips-and-recommendations-feature-that-provides-actionable-advice-based-on-usage-patterns",
+      "featureTitle": "Create water conservation tips and recommendations feature that provides actionable advice based on usage patterns",
+      "files": [
+        "frontend/src/components/ConservationTips.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-user-profile-management-allowing-users-to-set-household-information-number-of-occupants-and-water-usage-goals",
+      "featureTitle": "Build user profile management allowing users to set household information, number of occupants, and water usage goals",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/UserProfileForm.tsx",
+        "frontend/src/pages/Profile.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-cohesive-visual-theme-with-nature-inspired-colors-greens-and-blues-for-water-environmental-theme-clean-typography-and-card-based-layouts-that-emphasize-data-visualization-and-environmental-awareness",
+      "featureTitle": "Design a cohesive visual theme with nature-inspired colors (greens and blues for water/environmental theme), clean typography, and card-based layouts that emphasize data visualization and environmental awareness",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
